@@ -76,6 +76,8 @@ class SimpleDirectoryReader(BaseReader):
         self.exclude_hidden = exclude_hidden
         self.required_exts = required_exts
         self.num_files_limit = num_files_limit
+        print("input_files")
+        print(input_files)
 
         if input_files:
             self.input_files = []
