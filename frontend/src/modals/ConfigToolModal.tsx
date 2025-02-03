@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import Exit from '../assets/exit.svg';
 import Input from '../components/Input';
 import { ActiveState } from '../models/misc';
-import { AvailableTool } from './types';
+import { AvailableToolType } from './types';
 import userService from '../api/services/userService';
 
 export default function ConfigToolModal({
@@ -15,13 +15,13 @@ export default function ConfigToolModal({
 }: {
   modalState: ActiveState;
   setModalState: (state: ActiveState) => void;
-  tool: AvailableTool | null;
+  tool: AvailableToolType | null;
   getUserTools: () => void;
 }) {
   const { t } = useTranslation();
   const [authKey, setAuthKey] = React.useState<string>('');
 
-  const handleAddTool = (tool: AvailableTool) => {
+  const handleAddTool = (tool: AvailableToolType) => {
     userService
       .createTool({
         name: tool.name,
@@ -75,7 +75,7 @@ export default function ConfigToolModal({
             <div className="mt-8 flex flex-row-reverse gap-1 px-3">
               <button
                 onClick={() => {
-                  handleAddTool(tool as AvailableTool);
+                  handleAddTool(tool as AvailableToolType);
                 }}
                 className="rounded-3xl bg-purple-30 px-5 py-2 text-sm text-white transition-all hover:bg-[#6F3FD1]"
               >
